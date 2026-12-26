@@ -76,14 +76,16 @@ GRENZEN = """
 **Grenzen**
 * Gemessen sind zwei Graphfamilien (vollständig, Zufallsnetz; dazu der Ring als Lehrfall), drei Familien von Obergrenzen und, für die Linearen Programme, Netze mit höchstens acht Standorten (exakt: live bis n = 6, in den eingefrorenen Messreihen bis n = 7; darüber ist der freie Entwurf nur eine Untergrenze der Kosten). Der Baum und der Preis der Unsicherheit sind bis n = 10 gerechnet.
 * Die Messreihen gelten für diese Familien; eine Aussage über andere Netze (andere Kosten, größere n) folgt daraus nicht.
-* Literatur zum Hose-Modell (Lesestufe aus `QUELLEN.md`, vor einer Veröffentlichung am Original zu prüfen): Duffield u. a. 1999 (Hose-Modell, Lesestufe S: Suchtreffer), Goyal, Olver und Shepherd 2013 (Baum und feste Anteile,
-  Lesestufe K: Kurzfassung gelesen; was genau dort für feste Anteile steht, ist hier nicht geprüft). Neuheit wird nicht behauptet.
+* Literatur: Duffield u. a. beschrieben das Hose-Modell 1999 als Dienstmodell für virtuelle private Netze ([A Flexible Model for Resource Management in Virtual Private Networks](https://conferences2.sigcomm.org/sigcomm/1999/papers/session3-2.pdf), SIGCOMM).
+  Goyal, Olver und Shepherd ([The VPN Conjecture Is True](https://ir.cwi.nl/pub/26959), Journal of the ACM 60(3), 2013) beweisen für **einen Weg je Paar**: Unter den billigsten Entwürfen ist immer ein Baum (Theorem 1.1).
+  Für **feste aufgeteilte Anteile** gilt das nicht: Abschnitt 3 gibt Netze an, in denen sie billiger sind als jeder Baum (der Baum kostet dort 16/15- bzw. 9/8-mal so viel). Ebenfalls dort zitiert: Die Lücke ist höchstens 2 (Gupta u. a. 2001, Fingerhut u. a. 1997),
+  und auf Ringen sowie Netzen mit höchstens vier Knoten ist auch mit festen Anteilen ein Baum optimal (Hurkens u. a. 2007). Neuheit wird hier nicht behauptet.
 
 **Bekannte Probleme und Unsicherheiten**
 * Zeiten auf der Streamlit Cloud sind nicht gemessen (nur auf dem Entwicklungsrechner); der exakte freie Entwurf bricht nach 10 Sekunden ab und zeigt dann „Untergrenze“.
 * Die Ergebnisse der Linearen Programme (HiGHS) gelten bis auf Rechengenauigkeit; Gleichstände entscheidet eine Toleranz zwischen 1e-9 und 1e-6; die Zählungen „billiger“ in den Messreihen (freie Wegwahl, Schwelle, Voreinstellungstest) bleiben bei Toleranzen von 1e-12 bis 1e-5 gleich.
 * Die Deutung, warum der Preis bei b = 1 mit der Parität von n springt, ist nicht gemessen.
 * Die Seitenleiste und die Reiter wurden mit dem Testwerkzeug von Streamlit geprüft, nicht mit echtem Mausklick im Browser.
-* „Der Baum ist auch der billigste Entwurf mit festen Anteilen“ ist hier nur eine Zählung an den gemessenen Netzen (kein Gegenbeispiel gefunden), kein Beweis.
+* „Der Baum ist auch der billigste Entwurf mit festen Anteilen“ ist eine Zählung an den gemessenen Netzen (dort kein Gegenbeispiel gefunden); allgemein gilt der Satz nicht (Goyal, Olver und Shepherd 2013, Abschnitt 3).
 * Idee, Modell, Code und Erklärtexte sind KI-gestützt entstanden; geprüft wurde automatisiert und in Stichproben.
 """

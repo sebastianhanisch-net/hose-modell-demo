@@ -1,10 +1,10 @@
 # Unbekannter Verkehr: das Hose-Modell – Streamlit-Demo
 
-**[→ Demo live ausprobieren](https://sebastianhanisch-hose-modell-demo.streamlit.app/)** (vorgesehene Adresse; die Demo ist noch nicht deployt)
+**[→ Demo live ausprobieren](https://sebastianhanisch-hose-modell-demo.streamlit.app/)**
 
 Fall-Demo für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (`demos.html`). Ein Netz aus n erfundenen Standorten soll Verkehr aufnehmen, von dem man nur je Standort eine **Obergrenze** kennt
 (**Hose-Modell**, englisch hose model; Standortzahl bis 10 für Baum und Preis, exakt gerechnet live bis 6 (in den eingefrorenen Messreihen bis 7), Untergrenzen bis 8). Fünf Experimente: ein **Baum** als Entwurf und seine Gegenprobe, der Entwurf für gezogene **Szenarien** statt der ganzen Menge,
-die **Wegwahl-Leiter** (Baum, feste aufgeteilte Anteile, freie Wegwahl), der **Preis der Unsicherheit** und ein Ring als Lehrfall. Vorgesehenes Repo (noch nicht angelegt): `github.com/sebastianhanisch-net/hose-modell-demo`; vorgesehene Adresse der App: `sebastianhanisch-hose-modell-demo`.
+die **Wegwahl-Leiter** (Baum, feste aufgeteilte Anteile, freie Wegwahl), der **Preis der Unsicherheit** und ein Ring als Lehrfall. Repo: `github.com/sebastianhanisch-net/hose-modell-demo`.
 
 ## Warum dieses Problem
 
@@ -18,7 +18,7 @@ Alle Zahlen dieses Abschnitts sind in dieser Demo neu gemessen (eigene Module, e
 * **Die freie Wegwahl spart bei n = 5 mehr als erwartet, bei n = 6 so viel wie erwartet; über alle drei Familien von Obergrenzen gemittelt bleibt es wenig.** Erwartet waren 0,9 bis 1,8 % Ersparnis; gemessen (exakt, alle Ecken der Hose-Menge) sind es bei n = 5 2,2 % (über der Erwartung) und bei n = 6 1,3 % (innerhalb). Der größte Einzelwert bei n = 6 liegt bei 14,6 % statt bei 7,8 %. Die Aussage „im Mittel klein“ hält über alle drei Familien gemittelt (unter 2,5 %); ohne die Familie „ein großer Standort“ (dort ist die Ersparnis nach dem Satz unten 0) sind es 1,9 bis 3,3 %, und die Einzelfälle streuen stark (bis 14,6 %).
 * **Die Schwelle b_v = 3 (n = 5, übrige Obergrenzen 1) bringt den Effekt nur teilweise zurück:** der Baum ist in 8 von 24 Netzen teurer als die freie Wegwahl, nicht in der Hälfte oder mehr. Mit 24 Netzen ist die Zahl nur grob bestimmt (95-%-Bereich etwa 18 bis 53 %). Die Vorplanung hatte 16 von 24 übernommen (andere Netze derselben Art); das ist hier nicht bestätigt.
 * **Die Vermutung „Prüfen an der eigenen Verteilung schönt nicht“ ist nur für S1-Szenarien gemessen (Unterschied im Mittel höchstens 8,2 Prozentpunkte, also „schönt kaum“); für S2-Szenarien (K = 4 und 16) ist sie widerlegt, für S3-Szenarien nicht gemessen.** Bei Szenarien aus S2 und K = 16 deckt der Entwurf 0,1 % (vollständiger Graph) bzw. 5,6 % (Zufallsnetz) der frischen Ecken, aber 52,7 % bzw. 71,7 % frischer Ziehungen aus derselben Verteilung. Wer an der eigenen Verteilung prüft, sieht dort ein viel besseres Ergebnis als an den Ecken. Die „Ecken“ sind je 40 Ecken zu Zufallsgewichten (Verteilung S3), keine gleichverteilte Stichprobe aller Ecken.
-* **Mehrweg gegen Baum:** in 794 von 794 Netzen kostet der beste Entwurf mit festen Anteilen gleich viel wie der Baum (Vorplanung: 530 von 530, andere Netze). Das ist eine Zählung; wir haben in diesen Netzen kein Gegenbeispiel gefunden. Ob die Literatur zum Hose-Modell (Goyal, Olver, Shepherd 2013, Lesestufe K) für feste Anteile Gegenbeispiele nennt, ist hier nicht geprüft und vor einer Veröffentlichung am Original zu prüfen.
+* **Mehrweg gegen Baum:** in 794 von 794 Netzen kostet der beste Entwurf mit festen Anteilen gleich viel wie der Baum (Vorplanung: 530 von 530, andere Netze). Das ist eine Zählung; wir haben in diesen Netzen kein Gegenbeispiel gefunden. Allgemein gilt die Gleichheit nicht: Goyal, Olver und Shepherd (2013, Abschnitt 3) geben Netze an, in denen feste Anteile billiger sind als jeder Baum.
 * **Weitere Verschiebungen:** Stern im Zufallsnetz bei Gegenlage in 2 statt 1 von 80; Deckung bei K = 4 53,5 % und 79,8 % (Vorplanung 58 bis 72 %), bei K = 16 98,5 % und 98,7 % (95,5 bis 99,6 %); die Mittelmatrix wurde zusätzlich für K = 2, 4, 8 gemessen; Rechenzeiten des exakten freien Entwurfs bei n = 6 bis 7,8 s (Vorplanung 3,6 s), die Zeitgrenze der App ist deshalb 10 s (Vorplanung 20 s, Auftrag: höchstens 10 s je Klick).
 
 ## Modell
@@ -77,18 +77,22 @@ Zeiten (Messung auf dem Entwicklungsrechner, kein Test darf daran hängen): exak
 ## Ehrliche Grenzen
 
 * **Symmetrischer Verkehr**, lineare Kosten, erfundene Netze (Orte auf einem Raster, Kosten = Länge), zwei Graphfamilien in den Messreihen (vollständig, Zufallsnetz: Strecken mit Wahrscheinlichkeit ½, die Ziehung wird wiederholt, bis das Netz zusammenhängt; dazu der Ring als Lehrfall), drei Familien von Obergrenzen. Andere Kosten oder andere Netze sind nicht gemessen.
-* Der Baum ist nur **bei fester Wegwahl** der billigste Entwurf, den wir gefunden haben; das ist eine Zählung (794 Netze), kein Beweis. Ob für feste Anteile Gegenbeispiele bekannt sind, ist hier nicht geprüft (Literatur zum Hose-Modell: Goyal, Olver, Shepherd 2013, Lesestufe K; vor einer Veröffentlichung am Original zu prüfen).
+* Mit **einem Weg je Paar** ist unter den billigsten Entwürfen immer ein Baum (Goyal, Olver, Shepherd 2013, Theorem 1.1). Mit **festen aufgeteilten Anteilen** war der beste Entwurf in den 794 gemessenen Netzen nie billiger als der Baum; das ist eine Zählung, allgemein gilt die Gleichheit nicht (dort Abschnitt 3).
 * Die freie Wegwahl ist ab n = 7 in der App (und ab n = 8 in den Messreihen) nur eine **Untergrenze der Kosten**; „Ersparnis“ ist dann eine Obergrenze. Ein „Pool“ aus gezogenen Matrizen traf in 141 von 144 Netzen den exakten Wert.
 * Der Preis der Unsicherheit hängt an der gezogenen Verteilung und an der Familie; es gibt keine Zahl für „den“ Preis und keine Aussage für n > 10. Die Zickzack-Form bei b = 1 ist beobachtet, ihre Ursache ist nicht gemessen.
 * Die Falle der Mittelmatrix ist für K = 2 bis 16 an n = 6, gemischt gemessen; die Aussage „Prüfen an der eigenen Verteilung schönt“ gilt bei S2-Szenarien schon bei K = 4 (im Zufallsnetz Ecken 1,0 % gegen Ziehungen 22,2 %) und stärker bei K = 16, bei S1-Szenarien nur kaum (im Mittel höchstens 8,2 Prozentpunkte). S3-Szenarien und S2 mit K = 1, 2, 8 sind nicht gemessen.
 * Der Ring-Befund (gerades n gleich, ungerades n billiger) steht an sechs Ringen (n = 3 bis 8), ist kein Satz.
 * Nicht geprüft: Verhalten und Rechenzeit auf der Streamlit Cloud (der exakte Entwurf bricht nach 10 s mit „Untergrenze“ ab), Python 3.14 unter Linux und auf der Streamlit Cloud (lokal unter Windows mit Python 3.14 sind die Tests grün; die Linux-CI läuft mit Python 3.12) und Linux-Qhull bei 15 Dimensionen (die Tests prüfen Zahlen als Bänder), die Bedienung mit echter Maus im Browser (geprüft mit dem Testwerkzeug von Streamlit).
-* Literatur zum Hose-Modell (Lesestufe aus der Quellenliste, vor einer Veröffentlichung am Original prüfen): Duffield u. a. 1999 (Hose-Modell, S), Goyal, Olver, Shepherd, JACM 2013 (Baum und feste Anteile, K; der Inhalt ist hier nicht am Original geprüft), Hurkens u. a. 2007 (Ring, S), Bertsimas und Sim 2003 (robuste Optimierung). Neuheit wird nicht behauptet.
+* Literatur:
+  * Duffield, N. G., Goyal, P., Greenberg, A., Mishra, P., Ramakrishnan, K. K. und van der Merwe, J. E. (1999): [A Flexible Model for Resource Management in Virtual Private Networks](https://conferences2.sigcomm.org/sigcomm/1999/papers/session3-2.pdf), SIGCOMM (das Hose-Modell als Dienstmodell für virtuelle private Netze).
+  * Goyal, N., Olver, N. und Shepherd, F. B. (2013): [The VPN Conjecture Is True](https://ir.cwi.nl/pub/26959), Journal of the ACM 60(3) (Theorem 1.1: ein Weg je Paar; Abschnitt 3: feste Anteile). Von dort übernommen, die Originale sind nicht selbst gelesen: Gupta u. a. 2001 und Fingerhut u. a. 1997 (Lücke höchstens 2), Hurkens u. a. 2007 (Ringe und Netze bis vier Knoten).
+
+  Neuheit wird hier nicht behauptet.
 * Idee, Modell, Code und Erklärtexte sind KI-gestützt entstanden; geprüft wurde automatisiert und in Stichproben.
 
 ## Verifikation
 
-252 Tests, alle lokal unter Windows grün (Test-venv, Python 3.14); die Linux-CI (Python 3.12) läuft erst nach dem Anlegen des Repos und dem ersten Push.
+252 Tests, alle lokal unter Windows grün (Test-venv, Python 3.14); die Linux-CI läuft mit Python 3.12.
 
 - **Kern:** Baum gegen Aufzählung aller Bäume (n ≤ 7, drei Familien); Last gegen LP-Maximum und gegen die Aufzählung ganzzahliger Matrizen; Ecken gegen die Aufzählung aller Basislösungen; Wegformulierung gegen Streckenfluss; Entwurfswerte aus den Kapazitäten neu berechnet; Handbeispiele: Ring C5 (Baum 6, Mehrweg 6, frei 5, 58 Ecken, 13 von 57 bzw. 21 von 57 gedeckte Ecken bei Szenarien-Entwurf und Mittelmatrix, Mittel der Einzelentwürfe 2,8947, Baum ÷ Mittel 2,0727), K4 (Gegenlage Baum = frei = 9; eine Einheit weniger: Baum 8, frei 7,5), zwei Standorte (Kosten 14) und Ring C4 (Baum = frei = 4).
 - **Randfälle:** n = 2 und n = 3, alle Obergrenzen 1, ein großer Standort, Graph ohne verbindende Strecken (Fehlermeldung), Gleichstand beim Baum, K = 1 und K = 16, n = 10 ohne Lineare Programme, Zeitgrenze 0.

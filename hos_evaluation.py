@@ -202,7 +202,7 @@ def verdict_leiter(T: float, M: float, CL: float, FREI: float, exakt: bool):
     teile = []
     kind = "info"
     if M < T * (1 - 1e-6):
-        teile.append(f"Auffällig: Die feste aufgeteilte Wegwahl (Mehrweg, {fmt(M)}) ist billiger als der Baum ({fmt(T)}). Das wäre ein Gegenbeispiel zur Zählung dieser Demo (Literatur zum Hose-Modell, am Original zu prüfen); hier bitte nachrechnen.")
+        teile.append(f"Auffällig: Die feste aufgeteilte Wegwahl (Mehrweg, {fmt(M)}) ist billiger als der Baum ({fmt(T)}). Das wäre ein Gegenbeispiel zur Zählung dieser Demo. Solche Netze gibt es (Goyal, Olver und Shepherd 2013), in den Messreihen kam keines vor.")
         kind = "warning"
     elif gleich(M, T, 1e-7):
         teile.append(f"Feste Wegwahl (ein Weg oder feste Anteile je Paar): Der Baum ({fmt(T)}) und der beste Entwurf mit festen Anteilen (Mehrweg) kosten gleich.")

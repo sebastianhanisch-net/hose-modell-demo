@@ -83,7 +83,7 @@ def test_leiter_untergrenze_gleich_baum_schliesst_exakt_gleich():
 
 def test_leiter_mehrweg_billiger_als_baum_ist_warnung_und_keine_eigene_messung():
     kind, text = ev.verdict_leiter(10.0, 9.0, 8.0, 8.5, True)
-    assert kind == "warning" and "Auffällig" in text and "Gegenbeispiel zur Zählung dieser Demo" in text and "am Original zu prüfen" in text and "Lesestufe" not in text
+    assert kind == "warning" and "Auffällig" in text and "Gegenbeispiel zur Zählung dieser Demo" in text and "Goyal, Olver und Shepherd 2013" in text and "Lesestufe" not in text
 
 
 def test_leiter_mehrweg_zwischen_baum_und_frei():

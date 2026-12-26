@@ -332,11 +332,13 @@ def test_aufwand_der_teilmengen_programmierung_ist_n_mal_3_hoch_n():
     assert "in O(n · 3^n)" in (wurzel / "hos_baum.py").read_text(encoding="utf-8")
 
 
-def test_literaturaussagen_nur_vorsichtig_formuliert():
+def test_literaturaussagen_zu_festen_anteilen():
+    # Goyal, Olver und Shepherd 2013: Baum optimal mit einem Weg je Paar (Theorem 1.1), nicht mit festen Anteilen (Abschnitt 3); die Zählung der Demo ist kein Satz
     import hos_texte as X
     for text in (README, X.GRENZEN, BF.zusammenfassung(FZ)["mehrweg_text"]):
-        assert "kennt Gegenbeispiele" not in text and "kennt solche Fälle" not in text
-    assert "ist hier nicht geprüft" in README and "am Original zu prüfen" in BF.zusammenfassung(FZ)["mehrweg_text"]
+        assert "Goyal, Olver" in text and "billiger sind als jeder Baum" in text
+        assert "nicht geprüft (am Original" not in text and "Lesestufe" not in text
+    assert "Theorem 1.1" in README and "Theorem 1.1" in X.GRENZEN
 
 
 def test_readme_hat_keine_offenen_marken_und_den_fuss_der_app():

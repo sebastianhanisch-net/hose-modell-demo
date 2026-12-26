@@ -158,7 +158,7 @@ def zusammenfassung(fz: dict) -> dict:
     Z["pool_tabelle"] = pt
     mw = mehrweg_gegen_baum(le)
     Z["mehrweg_text"] = (f"**Mehrweg gegen Baum:** In {mw['billiger']} von {mw['N']} gemessenen Netzen (n = 6 bis 8, alle drei b-Familien) kostete der beste Entwurf mit festen Anteilen weniger als der Baum; "
-                         f"in {mw['gleich']} von {mw['N']} kostete er gleich. Das ist eine Zählung an diesen Netzen, kein Beweis; ob die Literatur zum Hose-Modell für feste Anteile Gegenbeispiele nennt, ist hier nicht geprüft (am Original zu prüfen).")
+                         f"in {mw['gleich']} von {mw['N']} kostete er gleich. Das ist eine Zählung an diesen Netzen, kein allgemeiner Satz: Goyal, Olver und Shepherd (2013) geben Netze an, in denen feste Anteile billiger sind als jeder Baum.")
     Z["gegenlage"] = gegenlage(le)
     st = schwelle_je_bv(fz["schwelle"])
     Z["schwelle_tabelle"] = [[s["bv"], s["rest"], s["N"], f"{s['billiger']} von {s['N']}", pct(s["auf"]) if s["billiger"] else "–"] for s in st]
